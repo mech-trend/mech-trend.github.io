@@ -1,0 +1,41 @@
+name: Update Mech Trends
+
+on:
+  schedule:
+    # 08:00 KST daily (23:00 UTC the day before) — GitHub cron runs in UTC.
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-trends
+  cancel-in-progress: false
+
+jobs:
+  update-trends:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Fetch latest engineering headlines + arXiv papers into data.js
+        run: python3 scripts/update_trends.py
+
+      - name: Commit and push changed data.js
+        run: |
+          if git diff --quiet -- data.js; then
+            echo "data.js unchanged — skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.js
+          git commit -m "chore: update trend headlines ($(TZ=Asia/Seoul date +%Y-%m-%d))"
+          git push
