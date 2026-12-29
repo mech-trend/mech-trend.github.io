@@ -1,4 +1,4 @@
-/* Mech & Aero Trends — client-side rendering, filters and saved stories */
+/* Mech Trends — daily 2-min report + live feed renderer */
 (function () {
   'use strict';
 
@@ -16,17 +16,38 @@
     return new Date(b.published) - new Date(a.published);
   });
 
+  const TRACK_EMOJI = {
+    'Aerospace': '🚀',
+    'Semiconductors': '🔬',
+    'Robotics': '🤖',
+    'Thermal & Energy': '⚡',
+    'Materials & Mfg': '🧱',
+    'Simulation & CAD': '📐'
+  };
+  const FALLBACK_EMOJI = '🔧';
+
+  const DIGESTS = (Array.isArray(window.ME_DIGESTS) ? window.ME_DIGESTS.slice() : []).sort(function (a, b) {
+    const byDate = String(b.date || '').localeCompare(String(a.date || ''));
+    if (byDate !== 0) return byDate;
+    return (Number(b.issue) || 0) - (Number(a.issue) || 0);
+  });
+
   const STORAGE_KEY = 'me-trends-saved-v1';
+  const ISSUE_STORAGE_KEY = 'me-trends-saved-issues-v1';
   const PAGE_SIZE = 24;
 
   const state = {
+    view: 'report',
     track: 'all',
     type: 'all',
     query: '',
     visible: PAGE_SIZE
   };
 
-  const saved = loadSaved();
+  let currentIssueKey = DIGESTS.length ? issueKey(DIGESTS[0]) : null;
+
+  const saved = loadSet(STORAGE_KEY);
+  const savedIssues = loadSet(ISSUE_STORAGE_KEY);
 
   const $ = function (id) { return document.getElementById(id); };
   const feed = $('feed');
@@ -41,6 +62,17 @@
   const totalCount = $('totalCount');
   const updatedStamp = $('updatedStamp');
   const footUpdated = $('footUpdated');
+  const reportView = $('reportView');
+  const feedView = $('feedView');
+  const issuePill = $('issuePill');
+  const issueArchive = $('issueArchive');
+  const saveIssueBtn = $('saveIssueBtn');
+  const saveIssueLabel = $('saveIssueLabel');
+  const reportHeadline = $('reportHeadline');
+  const reportIntro = $('reportIntro');
+  const trendList = $('trendList');
+  const reportFootMeta = $('reportFootMeta');
+  const tabButtons = document.querySelectorAll('.tab-btn');
 
   /* ---------- helpers ---------- */
 
@@ -57,9 +89,35 @@
     return /^https?:\/\//i.test(url || '') ? url : '#';
   }
 
-  function loadSaved() {
+  function trackEmoji(track) {
+    return TRACK_EMOJI[track] || FALLBACK_EMOJI;
+  }
+
+  function pad2(value) {
+    const num = Number(value);
+    if (isNaN(num)) return String(value == null ? '' : value);
+    return num < 10 ? '0' + num : String(num);
+  }
+
+  function issueKey(digest) {
+    return String(digest.issue != null ? digest.issue : digest.date);
+  }
+
+  function formatIssueDate(iso) {
+    const parts = String(iso || '').split('-');
+    if (parts.length !== 3) return String(iso || '');
+    const date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    if (isNaN(date.getTime())) return String(iso || '');
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  function issueLabel(digest) {
+    return 'Issue #' + pad2(digest.issue) + ' · ' + formatIssueDate(digest.date);
+  }
+
+  function loadSet(key) {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw = window.localStorage.getItem(key);
       const list = raw ? JSON.parse(raw) : [];
       if (!Array.isArray(list)) return new Set();
       return new Set(list.filter(function (id) { return typeof id === 'string'; }));
@@ -68,9 +126,9 @@
     }
   }
 
-  function persistSaved() {
+  function persistSet(key, set) {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(saved)));
+      window.localStorage.setItem(key, JSON.stringify(Array.from(set)));
     } catch (err) {
       /* private mode or storage blocked — bookmarks simply stay in memory */
     }
@@ -104,7 +162,105 @@
     });
   }
 
-  /* ---------- rendering ---------- */
+  /* ---------- report view ---------- */
+
+  function currentDigest() {
+    if (!DIGESTS.length) return null;
+    for (let i = 0; i < DIGESTS.length; i += 1) {
+      if (issueKey(DIGESTS[i]) === currentIssueKey) return DIGESTS[i];
+    }
+    currentIssueKey = issueKey(DIGESTS[0]);
+    return DIGESTS[0];
+  }
+
+  function trendCardHtml(trend, index) {
+    const bullets = (Array.isArray(trend.bullets) ? trend.bullets : []).map(function (line) {
+      return '<li>' + esc(line) + '</li>';
+    }).join('');
+    const sources = (Array.isArray(trend.sources) ? trend.sources : []).map(function (src) {
+      return (
+        '<a class="source-link" href="' + esc(safeUrl(src.url)) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="source-pub">' + esc(src.source || 'Source') + '</span>' +
+          '<span class="source-title">' + esc(src.title || src.url) + '</span>' +
+        '</a>'
+      );
+    }).join('');
+    return (
+      '<article class="trend-card">' +
+        '<div class="trend-top">' +
+          '<span class="track-pill"><span class="track-ico" aria-hidden="true">' + trackEmoji(trend.track) + '</span>' + esc(trend.track) + '</span>' +
+          '<span class="trend-num" aria-hidden="true">' + pad2(index + 1) + '</span>' +
+        '</div>' +
+        '<h3 class="trend-title">' + esc(trend.title) + '</h3>' +
+        '<ul class="trend-bullets">' + bullets + '</ul>' +
+        '<div class="why-me">' +
+          '<span class="why-label">Why it matters for ME</span>' +
+          '<span class="why-text">' + esc(trend.whyMe) + '</span>' +
+        '</div>' +
+        '<div class="trend-sources">' +
+          '<span class="sources-label">Sources</span>' +
+          '<div class="source-links">' + sources + '</div>' +
+        '</div>' +
+      '</article>'
+    );
+  }
+
+  function updateSaveIssueBtn(digest) {
+    if (!saveIssueBtn) return;
+    const isSaved = digest ? savedIssues.has(issueKey(digest)) : false;
+    saveIssueBtn.hidden = !digest;
+    saveIssueBtn.classList.toggle('is-saved', isSaved);
+    saveIssueBtn.setAttribute('aria-pressed', isSaved ? 'true' : 'false');
+    if (saveIssueLabel) saveIssueLabel.textContent = isSaved ? 'Saved' : 'Save issue';
+  }
+
+  function renderIssueArchive() {
+    if (!issueArchive) return;
+    issueArchive.innerHTML = '';
+    DIGESTS.forEach(function (digest) {
+      const key = issueKey(digest);
+      const isActive = key === currentIssueKey;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'issue-chip' + (isActive ? ' is-active' : '');
+      btn.textContent = issueLabel(digest);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      btn.addEventListener('click', function () {
+        if (currentIssueKey === key) return;
+        currentIssueKey = key;
+        renderReport();
+      });
+      issueArchive.appendChild(btn);
+    });
+  }
+
+  function renderReport() {
+    const digest = currentDigest();
+    if (!digest) {
+      if (issuePill) issuePill.textContent = 'No issues yet';
+      if (reportHeadline) reportHeadline.textContent = 'No reports yet';
+      if (reportIntro) reportIntro.textContent = 'The first daily brief will appear here soon.';
+      if (trendList) trendList.innerHTML = '';
+      if (reportFootMeta) reportFootMeta.textContent = '';
+      updateSaveIssueBtn(null);
+      renderIssueArchive();
+      return;
+    }
+    const trends = Array.isArray(digest.trends) ? digest.trends : [];
+    if (issuePill) issuePill.textContent = issueLabel(digest);
+    if (reportHeadline) reportHeadline.textContent = digest.headline || issueLabel(digest);
+    if (reportIntro) reportIntro.textContent = digest.intro || '';
+    if (trendList) trendList.innerHTML = trends.map(trendCardHtml).join('');
+    if (reportFootMeta) {
+      reportFootMeta.textContent = issueLabel(digest) +
+        (digest.readTime ? ' · ' + digest.readTime : '') +
+        ' · ' + trends.length + (trends.length === 1 ? ' trend' : ' trends');
+    }
+    updateSaveIssueBtn(digest);
+    renderIssueArchive();
+  }
+
+  /* ---------- feed view ---------- */
 
   function cardHtml(item) {
     const isSaved = saved.has(item.id);
@@ -115,12 +271,12 @@
     return (
       '<article class="card" data-id="' + esc(item.id) + '">' +
         '<div class="card-meta">' +
-          '<span class="pill">' + esc(item.track) + '</span>' +
+          '<span class="pill"><span class="pill-ico" aria-hidden="true">' + trackEmoji(item.track) + '</span>' + esc(item.track) + '</span>' +
           '<span class="card-source">' + esc(item.source) + '</span>' +
           '<span class="meta-dot" aria-hidden="true">·</span>' +
           '<time class="card-date" datetime="' + esc(item.published) + '" title="' + esc(formatAbsolute(item.published)) + '">' + esc(formatRelative(item.published)) + '</time>' +
-          '<button type="button" class="save-btn' + (isSaved ? ' is-saved' : '') + '" data-save="' + esc(item.id) + '" aria-label="' + savedLabel + '" aria-pressed="' + (isSaved ? 'true' : 'false') + '">' +
-            '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 4.5h11a1 1 0 0 1 1 1v14l-6.5-4-6.5 4v-14a1 1 0 0 1 1-1z" /></svg>' +
+          '<button type="button" class="save-btn' + (isSaved ? ' is-saved' : '') + '" data-save="' + esc(item.id) + '" aria-label="' + savedLabel + '" aria-pressed="' + (isSaved ? 'true' : 'false') + '" title="' + savedLabel + '">' +
+            '<span class="save-ico" aria-hidden="true">🔖</span>' +
           '</button>' +
         '</div>' +
         '<a class="card-link" href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">' +
@@ -144,9 +300,12 @@
       btn.className = 'chip';
       btn.dataset.track = def.key;
       btn.setAttribute('aria-pressed', 'false');
-      const icon = def.saved
-        ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 4.5h11a1 1 0 0 1 1 1v14l-6.5-4-6.5 4v-14a1 1 0 0 1 1-1z" /></svg>'
-        : '';
+      let icon = '';
+      if (def.saved) {
+        icon = '<span class="chip-ico" aria-hidden="true">🔖</span>';
+      } else if (def.key !== 'all' && TRACK_EMOJI[def.key]) {
+        icon = '<span class="chip-ico" aria-hidden="true">' + TRACK_EMOJI[def.key] + '</span>';
+      }
       btn.innerHTML =
         icon +
         '<span>' + esc(def.label) + '</span>' +
@@ -267,7 +426,38 @@
     }).join(' · ');
   }
 
+  /* ---------- view switching ---------- */
+
+  function setView(view) {
+    state.view = view === 'feed' ? 'feed' : 'report';
+    Array.prototype.forEach.call(tabButtons, function (btn) {
+      const active = btn.dataset.view === state.view;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    if (reportView) reportView.hidden = state.view !== 'report';
+    if (feedView) feedView.hidden = state.view !== 'feed';
+  }
+
+  Array.prototype.forEach.call(tabButtons, function (btn) {
+    btn.addEventListener('click', function () {
+      setView(btn.dataset.view);
+    });
+  });
+
   /* ---------- events ---------- */
+
+  if (saveIssueBtn) {
+    saveIssueBtn.addEventListener('click', function () {
+      const digest = currentDigest();
+      if (!digest) return;
+      const key = issueKey(digest);
+      if (savedIssues.has(key)) savedIssues.delete(key);
+      else savedIssues.add(key);
+      persistSet(ISSUE_STORAGE_KEY, savedIssues);
+      updateSaveIssueBtn(digest);
+    });
+  }
 
   feed.addEventListener('click', function (event) {
     const btn = event.target.closest ? event.target.closest('[data-save]') : null;
@@ -276,7 +466,7 @@
     const id = btn.getAttribute('data-save');
     if (saved.has(id)) saved.delete(id);
     else saved.add(id);
-    persistSaved();
+    persistSet(STORAGE_KEY, saved);
     render();
     if (state.track !== 'saved') {
       const again = feed.querySelector('[data-save="' + id + '"]');
@@ -317,5 +507,7 @@
 
   buildChips();
   initMeta();
+  renderReport();
+  setView('report');
   render();
 })();
