@@ -3,7 +3,7 @@ name: Update Mech Trends
 on:
   schedule:
     # 08:00 KST daily (23:00 UTC the day before) — GitHub cron runs in UTC.
-    - cron: '0 23 * * *'
+    - cron: '57 23 * * *'
   workflow_dispatch:
 
 permissions:
