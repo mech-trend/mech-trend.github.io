@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Mech Trends — Daily Engineering Feed</title>
+  <meta name="description" content="A clean daily board of real aerospace, semiconductor, robotics, thermal & energy, materials & manufacturing, and simulation headlines and arXiv papers." />
+  <meta name="theme-color" content="#F5F7FA" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F5597'/%3E%3Cpath d='M32 10c6.5 5 10 12.2 10 20.4 0 3.2-.6 6.2-1.7 9.1l6.2 8.8-8.6-2.3c-1.8 2.9-3.7 5.5-5.9 7.9-2.2-2.4-4.1-5-5.9-7.9l-8.6 2.3 6.2-8.8c-1.1-2.9-1.7-5.9-1.7-9.1C22 22.2 25.5 15 32 10z' fill='%23fff'/%3E%3Ccircle cx='32' cy='26' r='3.4' fill='%232F5597'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="site-head">
+      <div class="masthead">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <rect width="64" height="64" rx="14" fill="#2F5597" />
+            <path d="M32 10c6.5 5 10 12.2 10 20.4 0 3.2-.6 6.2-1.7 9.1l6.2 8.8-8.6-2.3c-1.8 2.9-3.7 5.5-5.9 7.9-2.2-2.4-4.1-5-5.9-7.9l-8.6 2.3 6.2-8.8c-1.1-2.9-1.7-5.9-1.7-9.1C22 22.2 25.5 15 32 10z" fill="#FFFFFF" />
+            <circle cx="32" cy="26" r="3.4" fill="#2F5597" />
+          </svg>
+          <div class="brand-text">
+            <h1 class="brand-name">Mech Trends</h1>
+            <p class="brand-sub">Daily engineering headlines &amp; papers</p>
+          </div>
+        </div>
+        <div class="head-meta">
+          <span class="count-badge" id="totalCount">– items</span>
+          <span class="updated" id="updatedStamp">–</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search" for="searchInput">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M16 16l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search titles, summaries, sources…" autocomplete="off" spellcheck="false" />
+        </label>
+        <div class="segmented" role="group" aria-label="Source type">
+          <button type="button" class="seg-btn active" data-type="all" aria-pressed="true">All</button>
+          <button type="button" class="seg-btn" data-type="news" aria-pressed="false">News</button>
+          <button type="button" class="seg-btn" data-type="paper" aria-pressed="false">Papers</button>
+        </div>
+      </div>
+
+      <nav class="chips" id="trackChips" aria-label="Tracks"></nav>
+    </header>
+
+    <main class="feed-wrap">
+      <div class="feed-bar">
+        <p class="feed-status" id="feedStatus">Loading…</p>
+      </div>
+
+      <section class="feed" id="feed" aria-live="polite"></section>
+
+      <div class="empty" id="emptyState" hidden>
+        <p class="empty-title" id="emptyTitle">No stories</p>
+        <p class="empty-text" id="emptyText">Try a different track, source type, or search word.</p>
+      </div>
+
+      <button type="button" class="more-btn" id="moreBtn" hidden>Show more</button>
+
+      <footer class="foot">
+        <p><span class="foot-label">How this board works.</span> Headlines and arXiv papers are pulled straight from public RSS/Atom feeds and refreshed automatically every morning at 08:00 KST — nothing here is written or generated.</p>
+        <p id="sourceList"></p>
+        <p class="foot-stamp" id="footUpdated"></p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
