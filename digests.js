@@ -1,6 +1,105 @@
 /* Mech Trends — daily briefings (curated strictly from real items in data.js) */
 window.ME_DIGESTS = [
   {
+    "issue": 2,
+    "date": "2026-12-30",
+    "readTime": "2 min read",
+    "headline": "Hybrid bonding, metal 3D-printed aerospace parts, and production Engineering AI",
+    "intro": "Morning coffee scan: AI-assisted semiconductor fab debugging, metal 3D printing for helicopter repair, less wear in green hydrogen electrolyzers, and simulation AI stepping into real workflows.",
+    "trends": [
+      {
+        "track": "Semiconductors",
+        "title": "Packaging metrology and fab AI keep yield work grounded in physics",
+        "bullets": [
+          "IEEE Spectrum notes that AI tools speed up semiconductor fab excursion investigations, though engineers still make the final call on root cause.",
+          "Lam Research researchers published an image-based metrology study quantifying copper-grain intermixing for Cu–Cu hybrid bonding at lower thermal budgets.",
+          "MacDermid Alpha expanded SiC and GaN packaging materials support into India with a Bengaluru applications lab targeting EVs, data centers, and renewable energy."
+        ],
+        "whyMe": "Next-gen chips depend heavily on bonding quality, thermal budgets, and power packaging — right where mechanical and materials intuition pays off.",
+        "sources": [
+          {
+            "title": "AI Speeds Up Fab Investigations, but Engineers Still Determine the Root Cause",
+            "source": "IEEE Spectrum",
+            "url": "https://spectrum.ieee.org/spotlight-ai-semiconductor-fab-investigations"
+          },
+          {
+            "title": "Quantifying Copper Grain Intermixing For Hybrid Bonding Using Image-Based Metrology (Lam Research)",
+            "source": "Semiconductor Engineering",
+            "url": "https://semiengineering.com/quantifying-copper-grain-intermixing-for-hybrid-bonding-using-image-based-metrology-lam-research"
+          },
+          {
+            "title": "MacDermid Alpha Brings SiC, GaN Packaging Materials to India",
+            "source": "EE Times",
+            "url": "https://www.eetimes.com/macdermid-alpha-brings-sic-gan-packaging-materials-to-india"
+          }
+        ]
+      },
+      {
+        "track": "Materials & Mfg",
+        "title": "Metal 3D printing steps into aerospace and defense repair",
+        "bullets": [
+          "ASTRO America won an Army subcontract to adapt and qualify large-scale metal additive manufacturing parts for helicopter sustainment.",
+          "In Europe, the EU-funded DISCMAM project cut part repair time by 64% in a field demonstration using robotic metal 3D printing."
+        ],
+        "whyMe": "Qualifying large-scale printed metal parts for real flight hardware is the toughest — and most interesting — test for additive manufacturing.",
+        "sources": [
+          {
+            "title": "ASTRO America Wins Army Subcontract to Qualify Large-Scale 3D Printed Parts for Helicopter Sustainment",
+            "source": "3D Printing Industry",
+            "url": "https://3dprintingindustry.com/news/astro-america-wins-army-subcontract-to-qualify-large-scale-3d-printed-parts-for-helicopter-sustainment-290812"
+          },
+          {
+            "title": "EU Defense Project Cuts Part Repair Time by 64% With Robotic Metal 3D Printing",
+            "source": "3D Printing Industry",
+            "url": "https://3dprintingindustry.com/news/eu-defense-project-cuts-part-repair-time-by-64-with-robotic-metal-3d-printing-290814"
+          }
+        ]
+      },
+      {
+        "track": "Thermal & Energy",
+        "title": "AI softens equipment wear while data centers reshape power grids",
+        "bullets": [
+          "MIT engineers built an AI-driven control approach that guides green hydrogen electrolyzers on how to ramp up and down, reducing materials degradation under fluctuating power.",
+          "IEEE Spectrum's top energy stories of 2026 highlight how the industry focused heavily on protecting power grids from data centers' rapid load swings."
+        ],
+        "whyMe": "Transient ramping and thermal fatigue decide whether clean-energy hardware actually lasts in the field.",
+        "sources": [
+          {
+            "title": "MIT engineers use AI to reduce wear and tear in green hydrogen production",
+            "source": "MIT News",
+            "url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222"
+          },
+          {
+            "title": "The Top 5 Energy Stories of 2026",
+            "source": "IEEE Spectrum",
+            "url": "https://spectrum.ieee.org/top-power-energy-news-2026"
+          }
+        ]
+      },
+      {
+        "track": "Simulation & CAD",
+        "title": "Engineering AI moves past pilots into everyday simulation",
+        "bullets": [
+          "SimScale's year-in-review highlights 2026 as the year Engineering AI shifted from early pilots into production workflows.",
+          "COMSOL explored a classic holiday physics puzzle — why a candle-powered winter pyramid spins faster as candles burn down — combining agentic AI with multiphysics simulation."
+        ],
+        "whyMe": "Learning how to frame boundary conditions and sanity-check AI-assisted simulations is fast becoming a core ME skill.",
+        "sources": [
+          {
+            "title": "2026, that’s a wrap: the year Engineering AI went to work",
+            "source": "SimScale Blog",
+            "url": "https://www.simscale.com/blog/engineering-ai-2026-year-in-review"
+          },
+          {
+            "title": "Why Does a Winter Pyramid Spin Faster as Its Candles Burn Down?",
+            "source": "COMSOL Blog",
+            "url": "https://www.comsol.com/blogs/why-does-a-winter-pyramid-spin-faster-as-its-candles-burn-down"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "issue": 1,
     "date": "2026-12-29",
     "readTime": "2 min read",
