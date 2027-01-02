@@ -1,6 +1,102 @@
 /* Mech Trends — daily briefings (curated strictly from real items in data.js) */
 window.ME_DIGESTS = [
   {
+    "issue": 3,
+    "date": "2027-01-02",
+    "readTime": "2 min read",
+    "headline": "Moon Base law, HBM4E memory, AI-designed fusion magnets, and printed muscles",
+    "intro": "Morning coffee scan: NASA's Moon Base plan becomes law, HBM4E and silicon photonics lead the holiday chip news, AI learns where to put defects in fusion magnets, and 3D printing delivers self-sensing muscles plus cold-spray repairs.",
+    "trends": [
+      {
+        "track": "Aerospace",
+        "title": "Moon Base gets written into law — and reentry sims get faster",
+        "bullets": [
+          "President Trump signed the bipartisan NASA Authorization Act of 2026 on Dec. 30, setting legislative direction and funding levels for NASA in fiscal year 2027.",
+          "It backs returning astronauts to the Moon and a Moon Base with initial elements in place by Dec. 31, 2030; NASA plans its first Moon Base mission early next year, and the act keeps the ISS in use through 2032 and advances a lunar surface reactor by 2030.",
+          "In a new arXiv paper, aerospace researchers speed up simulation of weakly ionized hypersonic air flow — 8.5× to 18.3× faster than the SPARTA code in a cylinder test case, with flows past a sphere and the X-38 vehicle also tested."
+        ],
+        "whyMe": "Moon Base hardware, a lunar reactor and hypersonic reentry are long-haul aerospace programs — and this law shows where the next decade of engineering work is headed.",
+        "sources": [
+          {
+            "title": "NASA Applauds President Trump Signing Bipartisan 2026 Authorization Act",
+            "source": "NASA",
+            "url": "https://www.nasa.gov/news-release/nasa"
+          },
+          {
+            "title": "Efficient DSMC simulation of weakly ionized hypersonic air flow",
+            "source": "arXiv",
+            "url": "https://arxiv.org/abs/2612.50555v1"
+          }
+        ]
+      },
+      {
+        "track": "Semiconductors",
+        "title": "HBM4E memory and silicon photonics lead the holiday chip news",
+        "bullets": [
+          "SK hynix began mass production of 32GB HBM4E ahead of schedule, and is reportedly targeting a 2027 prototype that stacks DRAM directly on AI processors.",
+          "Taiwan is working with 20 companies to grow its global silicon photonics market share from 30% to 50% by 2031, and has already produced a 3.2 Tbps optical module.",
+          "The dealmakers agree: Marvell's $115 billion Lumentum acquisition aims to co-design network processors with lasers for optical transceivers, and Nvidia bought Hugging Face for $12.9 billion."
+        ],
+        "whyMe": "Memory stacking, optical links and advanced packaging are where chip gains come from now — thermal, mechanical and manufacturing problems as much as circuit design.",
+        "sources": [
+          {
+            "title": "Chip Industry Two Weeks In Review",
+            "source": "Semiconductor Engineering",
+            "url": "https://semiengineering.com/chip-industry-two-weeks-in-review"
+          },
+          {
+            "title": "2026 in Review: 10 Major Semiconductor and Electronics Acquisitions",
+            "source": "EE Times",
+            "url": "https://www.eetimes.com/2026-in-review-10-major-semiconductor-and-electronics-acquisitions"
+          }
+        ]
+      },
+      {
+        "track": "Thermal & Energy",
+        "title": "AI puts defects to work in fusion superconducting magnets",
+        "bullets": [
+          "MIT researchers trained a reinforcement-learning model to arrange microscopic defects in superconducting thin films, lifting the maximum current density nearly 50% above defect-free material — and 15-fold over random defect layouts.",
+          "The AI found arrangements that keep superconductivity up to 60% of the theoretical limit; in practice, vortex motion usually caps current density near 10% of it.",
+          "The study appeared in the journal Newton, as IEEE Spectrum's 2027 watch list notes Commonwealth Fusion Systems plans to switch on its SPARC test reactor in Devens, Mass. this year."
+        ],
+        "whyMe": "Smaller fusion reactors stand on their superconducting magnets — and placing defects on purpose to carry more current is materials and mechanics work, not just physics.",
+        "sources": [
+          {
+            "title": "AI-powered approach could unlock more powerful magnets for fusion energy",
+            "source": "MIT News",
+            "url": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231"
+          },
+          {
+            "title": "11 Engineering Milestones to Expect in 2027",
+            "source": "IEEE Spectrum",
+            "url": "https://spectrum.ieee.org/engineering-milestones-in-2027"
+          }
+        ]
+      },
+      {
+        "track": "Materials & Mfg",
+        "title": "3D-printed muscles that sense their own motion — and cold spray for field repairs",
+        "bullets": [
+          "Northwestern engineers printed artificial muscle fibers in one step, co-extruding a liquid electrode inside a UV-cured silicone shell; the fibers bend, stretch and track their own movement, and a demo robotic fin waved in water.",
+          "Titomic will send 20 more cold spray systems to Ukraine in 2027 under a $2.2 million order, bringing its fleet there to 31 — a process that joins metal particles without melting them."
+        ],
+        "whyMe": "Co-extruding soft actuators and repairing metal parts without melting them are hands-on manufacturing problems — the kind a mechanical engineer can test on a bench.",
+        "sources": [
+          {
+            "title": "Northwestern Engineers 3D Print Self-Sensing Artificial Muscles in One Step",
+            "source": "3D Printing Industry",
+            "url": "https://3dprintingindustry.com/news/northwestern-engineers-3d-print-self-sensing-artificial-muscles-in-one-step-290758"
+          },
+          {
+            "title": "Titomic to Supply 20 More Cold Spray Systems for Repairs in Ukraine",
+            "source": "3D Printing Industry",
+            "url": "https://3dprintingindustry.com/news/titomic-to-supply-20-more-cold-spray-systems-for-repairs-in-ukraine-290700"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "issue": 2,
     "date": "2026-12-30",
     "readTime": "2 min read",
